@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plinko</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <button id="add-balance-btn" class="coin-btn" title="Add $100">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <text x="12" y="16" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">$</text>
+        </svg>
+      </button>
+      
+      <div class="balance-display">
+        Balance: $<span id="balance">0.00</span>
+      </div>
+      
+      <div class="controls">
+        <div class="input-group">
+          <label>Bet Amount</label>
+          <div class="number-input">
+            <button class="input-btn" data-action="decrease-bet">−</button>
+            <input type="number" id="bet-amount" value="1" min="1" step="1">
+            <button class="input-btn" data-action="increase-bet">+</button>
+          </div>
+        </div>
+        
+        <div class="input-group">
+          <label>Height</label>
+          <div class="number-input">
+            <button class="input-btn" data-action="decrease-height">−</button>
+            <input type="number" id="height" value="10" min="10" max="20" step="1">
+            <button class="input-btn" data-action="increase-height">+</button>
+          </div>
+        </div>
+        
+        <button id="drop-btn" class="drop-button">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Game Board -->
+    <div class="game-area">
+      <canvas id="game-canvas"></canvas>
+      
+      <!-- Result Notifications Container -->
+      <div id="result-container" class="result-container"></div>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
+

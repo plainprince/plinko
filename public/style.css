@@ -1,0 +1,252 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #000;
+  color: #fff;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 30px;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #333;
+}
+
+.coin-btn {
+  background: none;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.coin-btn:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+.coin-btn:active {
+  transform: scale(0.95);
+}
+
+.balance-display {
+  font-size: 20px;
+  font-weight: 600;
+  margin-right: auto;
+}
+
+.controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 12px;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.number-input {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.input-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.input-btn:hover {
+  background-color: #333;
+}
+
+.input-btn:active {
+  background-color: #555;
+}
+
+.number-input input {
+  background: none;
+  border: none;
+  border-left: 1px solid #fff;
+  border-right: 1px solid #fff;
+  color: #fff;
+  width: 80px;
+  height: 40px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  outline: none;
+}
+
+/* Hide number input arrows */
+.number-input input::-webkit-outer-spin-button,
+.number-input input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.number-input input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.drop-button {
+  background-color: #ff0000;
+  border: none;
+  border-radius: 12px;
+  width: 60px;
+  height: 48px;
+  cursor: pointer;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.3);
+}
+
+.drop-button:hover:not(:disabled) {
+  background-color: #cc0000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 0, 0, 0.4);
+}
+
+.drop-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.drop-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Game Area */
+.game-area {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000;
+  overflow: hidden; /* Prevent scrolling */
+  min-height: 0; /* Allow flex item to shrink */
+}
+
+#game-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* Ensure canvas fits within bounds */
+}
+
+/* Result Display Container - stacks notifications vertically */
+.result-container {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 1000;
+  max-height: calc(100vh - 150px);
+  overflow: visible;
+}
+
+.result-notification {
+  background-color: rgba(26, 26, 26, 0.95);
+  border: 2px solid #fff;
+  border-radius: 8px;
+  padding: 12px 20px;
+  text-align: right;
+  opacity: 0;
+  transform: translateX(30px);
+  animation: slideIn 0.3s forwards, slideOut 0.3s 2.7s forwards;
+  min-width: 180px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  to {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+
+.result-notification .multiplier {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.result-notification .payout {
+  font-size: 14px;
+}
+
+.result-notification .multiplier.win {
+  color: #0f0;
+}
+
+.result-notification .multiplier.loss {
+  color: #f00;
+}
+
+.result-notification .multiplier.neutral {
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+
